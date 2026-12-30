@@ -1,0 +1,30 @@
+<%- include('../partials/head') %>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased">
+    <%- include('../partials/nav') %>
+    <main class="mx-auto max-w-6xl px-5 py-10 sm:py-14">
+        <div class="mx-auto max-w-xl">
+            <a href="/" class="text-sm font-semibold text-slate-500 transition hover:text-rose-600">&larr; Back to explore</a>
+            <section class="mt-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
+                <p class="text-sm font-bold uppercase tracking-[0.18em] text-rose-600">Host Portal</p>
+                <h1 class="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl"><%= editing ? "Edit your Details" : "Share your space" %></h1>
+                <!-- <p class="mt-3 text-sm leading-6 text-slate-500">Give your home a name to get your listing started. You can make it special for guests.</p> -->
+                <form action="/host/<%= editing ? "edit-home" : "addHome" %>" method="POST" class="mt-8">
+                    <input type="hidden" name="id" value="<%= editing ? home.id : "" %>">
+                    <label for="house-name" class="mb-2 block text-sm font-semibold text-slate-700">Home name : </label>
+                    <input id="house-name" type="text" name="houseName" value="<%= editing ? home.houseName : "" %>" placeholder="House Name...." required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-100" />
+                    <label for="price" class="mb-2 block text-sm font-semibold text-slate-700">Price : </label>
+                    <input id="price" type="text" name="price" value="<%= editing ? home.price : "" %>" placeholder="Price Per Night...." required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-100" />
+                    <label for="location" class="mb-2 block text-sm font-semibold text-slate-700">Location : </label>
+                    <input id="location" type="text" name="location" value="<%= editing ? home.location : "" %>" placeholder="Enter Location...." required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-100" />
+                    <label for="rating" class="mb-2 block text-sm font-semibold text-slate-700">Rating : </label>
+                    <input id="rating" type="text" name="rating" value="<%= editing ? home.rating : "" %>" placeholder="Rating...." required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-100" />
+                    <label for="photoURL" class="mb-2 block text-sm font-semibold text-slate-700">Photo URL</label>
+                    <input id="photoURL" type="text" name="photoURL" value="<%= editing ? home.photoURL : "" %>" placeholder="Paste a direct image URL" required class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-rose-500 focus:ring-4 focus:ring-rose-100" />
+                    <button type="submit" class="mt-5 w-full rounded-xl bg-rose-600 px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-500 focus:ring-offset-2"><%= editing ? "Update" : "Add your Home" %></button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
